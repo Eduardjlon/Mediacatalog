@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Media Catalog</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+    <style>
+        .layout-container {
+            display: grid;
+            grid-template-rows: 70px 1fr 40px;
+            grid-template-columns: 220px 1fr;
+            height: 100vh;
+            margin: 0;
+        }
+        .header {
+            grid-column: 1 / span 2;
+            background-color: #007ad9;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+        }
+        .sidebar {
+            background-color: #f4f4f4;
+            border-right: 1px solid #ddd;
+            padding: 10px;
+        }
+        .content {
+            background-color: #fff;
+            padding: 20px;
+        }
+        .footer {
+            grid-column: 1 / span 2;
+            background-color: #f4f4f4;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h:form id="layoutForm">
+        <div class="layout-container">
+
+            <!-- Header -->
+            <div class="header">
+                <h2>Media Catalog</h2>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <p:menu>
+                    <p:menuitem value="Inicio" outcome="index.xhtml" icon="pi pi-home"/>
+                    <p:menuitem value="Títulos" outcome="titles.xhtml" icon="pi pi-video"/>
+                    <p:menuitem value="Géneros" outcome="genres.xhtml" icon="pi pi-tags"/>
+                    <p:menuitem value="Archivos" outcome="files.xhtml" icon="pi pi-upload"/>
+                </p:menu>
+            </div>
+
+            <!-- Main content -->
+            <div class="content">
+                <ui:insert name="content">Contenido principal</ui:insert>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <h:outputText value="© 2025 - Media Catalog"/>
+            </div>
+
+        </div>
+    </h:form>
+</h:body>
+</html>

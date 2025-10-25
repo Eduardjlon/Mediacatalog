@@ -1,0 +1,83 @@
+<ui:composition template="template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="content">
+        <h:form id="formTitulos">
+            <h2>Gestión de Títulos</h2>
+
+            <p:commandButton value="Nuevo título"
+                             icon="pi pi-plus"
+                             actionListener="#{mediaTitleBean.nuevo}"
+                             update=":formDialog"
+                             oncomplete="PF('dlgTitulo').show()"/>
+
+            <p:dataTable value="#{mediaTitleBean.lista}" var="t"
+                         paginator="true" rows="10" style="margin-top:10px;"
+                         emptyMessage="No hay títulos registrados.">
+                <p:column headerText="Nombre">
+                    <h:outputText value="#{t.titleName}"/>
+                </p:column>
+                <p:column headerText="Tipo">
+                    <h:outputText value="#{t.titleType}"/>
+                </p:column>
+                <p:column headerText="Año">
+                    <h:outputText value="#{t.releaseYear}"/>
+                </p:column>
+                <p:column headerText="Rating">
+                    <h:outputText value="#{t.averageRating}"/>
+                </p:column>
+                <p:column headerText="Acciones">
+                    <p:commandButton icon="pi pi-pencil"
+                                     actionListener="#{mediaTitleBean.editar(t)}"
+                                     update=":formDialog"
+                                     oncomplete="PF('dlgTitulo').show()"/>
+                    <p:commandButton icon="pi pi-trash"
+                                     actionListener="#{mediaTitleBean.eliminar(t)}"
+                                     update="@form"
+                                     styleClass="ui-button-danger"/>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+
+        <p:dialog header="Título" widgetVar="dlgTitulo" modal="true" resizable="false">
+            <h:form id="formDialog">
+                <h:panelGrid columns="2" cellpadding="5">
+                    <h:outputLabel for="nombre" value="Nombre:"/>
+                    <p:inputText id="nombre" value="#{mediaTitleBean.actual.titleName}" required="true"/>
+
+                    <h:outputLabel for="tipo" value="Tipo:"/>
+                    <p:selectOneMenu id="tipo" value="#{mediaTitleBean.actual.titleType}">
+                        <f:selectItems value="#{mediaTitleBean.tipos}" var="t" itemValue="#{t}" itemLabel="#{t}"/>
+                    </p:selectOneMenu>
+
+                    <h:outputLabel for="anio" value="Año:"/>
+                    <p:inputNumber id="anio" value="#{mediaTitleBean.actual.releaseYear}" />
+
+                    <h:outputLabel for="rating" value="Rating:"/>
+                    <p:inputNumber id="rating" value="#{mediaTitleBean.actual.averageRating}" minValue="0" maxValue="10"/>
+
+                    <h:outputLabel for="sinopsis" value="Sinopsis:"/>
+                    <p:inputTextarea id="sinopsis" value="#{mediaTitleBean.actual.synopsis}" rows="3"/>
+
+                    <h:outputLabel for="generos" value="Géneros:"/>
+                    <p:selectCheckboxMenu id="generos" value="#{mediaTitleBean.actual.genres}"
+                                          label="Seleccionar"
+                                          multiple="true"
+                                          converter="jakarta.faces.convert.IntegerConverter">
+                        <f:selectItems value="#{mediaTitleBean.todosGeneros}" var="g"
+                                       itemValue="#{g}" itemLabel="#{g.genreName}"/>
+                    </p:selectCheckboxMenu>
+                </h:panelGrid>
+
+                <p:commandButton value="Guardar"
+                                 actionListener="#{mediaTitleBean.guardar}"
+                                 update=":formTitulos"
+                                 oncomplete="PF('dlgTitulo').hide()"/>
+            </h:form>
+        </p:dialog>
+    </ui:define>
+</ui:composition>

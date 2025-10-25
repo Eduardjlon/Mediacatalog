@@ -1,0 +1,32 @@
+<ui:composition template="template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="content">
+        <h:form id="formGeneros">
+            <h2>Gestión de Géneros</h2>
+
+            <h:panelGrid columns="2" cellpadding="5">
+                <h:outputLabel for="nombre" value="Nombre del género:"/>
+                <p:inputText id="nombre" value="#{genreBean.actual.genreName}" required="true"/>
+            </h:panelGrid>
+
+            <p:commandButton value="Guardar" actionListener="#{genreBean.guardar}" update="@form"/>
+            <p:separator/>
+
+            <p:dataTable value="#{genreBean.lista}" var="g" rows="10" paginator="true">
+                <p:column headerText="Nombre">
+                    <h:outputText value="#{g.genreName}"/>
+                </p:column>
+                <p:column headerText="Acciones">
+                    <p:commandButton icon="pi pi-trash"
+                                     actionListener="#{genreBean.eliminar(g)}"
+                                     update="@form"
+                                     styleClass="ui-button-danger"/>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>

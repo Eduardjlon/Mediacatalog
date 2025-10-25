@@ -1,0 +1,40 @@
+<ui:composition template="template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="content">
+        <h:form>
+            <h2>Resumen del Catálogo</h2>
+
+            <p:panelGrid columns="3" styleClass="dashboard-grid" style="margin-top:20px;">
+
+                <p:card title="Total de títulos" style="text-align:center;">
+                    <h:outputText value="#{kpiBean.totalTitulos}" />
+                </p:card>
+
+                <p:card title="Películas registradas" style="text-align:center;">
+                    <h:outputText value="#{kpiBean.totalPeliculas}" />
+                </p:card>
+
+                <p:card title="Series registradas" style="text-align:center;">
+                    <h:outputText value="#{kpiBean.totalSeries}" />
+                </p:card>
+
+                <p:card title="Géneros disponibles" style="text-align:center;">
+                    <h:outputText value="#{kpiBean.totalGeneros}" />
+                </p:card>
+
+                <p:card title="Archivos en Azure Blob" style="text-align:center;">
+                    <h:outputText value="#{kpiBean.totalArchivos}" />
+                </p:card>
+
+                <p:card title="Títulos registrados este mes" style="text-align:center;">
+                    <h:outputText value="#{kpiBean.titulosMes}" />
+                </p:card>
+            </p:panelGrid>
+        </h:form>
+    </ui:define>
+
+</ui:composition>

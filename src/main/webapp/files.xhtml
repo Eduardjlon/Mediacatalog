@@ -1,0 +1,46 @@
+<ui:composition template="template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:f="jakarta.faces.core">
+
+    <ui:define name="content">
+        <h:form enctype="multipart/form-data">
+            <h2>Subir archivos a Azure Blob</h2>
+
+            <h:panelGrid columns="2" cellpadding="5">
+
+                <!-- Selección de título -->
+                <h:outputLabel for="titulo" value="Título:"/>
+                <p:selectOneMenu id="titulo" value="#{fileUploadBean.tituloActual}" style="width: 100%;">
+                    <f:selectItem itemLabel="Seleccione un título" itemValue="#{null}" noSelectionOption="true"/>
+                    <f:selectItems value="#{mediaTitleBean.listaSegura}" var="t"
+                                   itemValue="#{t}"
+                                   itemLabel="#{empty t.titleName ? '(Sin nombre)' : t.titleName}" />
+                </p:selectOneMenu>
+
+                <!-- Selección del tipo de archivo -->
+                <h:outputLabel for="tipo" value="Tipo de archivo:"/>
+                <p:selectOneMenu id="tipo" value="#{fileUploadBean.tipoArchivo}" style="width: 100%;">
+                    <f:selectItem itemLabel="Seleccione tipo" itemValue="#{null}" noSelectionOption="true" />
+                    <f:selectItems value="#{FileType.values()}" var="ft"
+                                   itemValue="#{ft}"
+                                   itemLabel="#{ft}" />
+                </p:selectOneMenu>
+
+                <!-- Selección del archivo -->
+                <h:outputLabel for="archivo" value="Archivo:"/>
+                <p:fileUpload id="archivo" value="#{fileUploadBean.archivo}" mode="simple"/>
+
+            </h:panelGrid>
+
+            <p:commandButton value="Subir archivo"
+                             icon="pi pi-upload"
+                             actionListener="#{fileUploadBean.subirArchivo}"
+                             update="@form"
+                             style="margin-top:10px;"/>
+
+        </h:form>
+    </ui:define>
+</ui:composition>
